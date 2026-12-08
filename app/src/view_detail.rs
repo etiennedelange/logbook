@@ -3,7 +3,6 @@
 use crate::app::{DItem, Logbook, MdEntry, Tab};
 use crate::theme::Palette;
 use crate::ui::*;
-use crate::view_chrome::*;
 use gpui_kit::base::{RangeHighlight, TextView, TextViewState, TextViewStyle};
 use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::prelude::FluentBuilder as _;
@@ -79,13 +78,11 @@ pub fn md_style(p: &Palette, user: bool) -> TextViewStyle {
 }
 
 impl Logbook {
-    pub fn detail_pane(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    pub fn detail_pane(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let p = self.pal;
-        let wide = window.viewport_size().width / self.zoom.max(0.1) >= px(1400.);
-        let end = self.header_end(wide, window, cx);
-        let Some(detail) = &self.detail else { return self.nothing_selected(end, p, cx).into_any_element() };
+        let Some(detail) = &self.detail else { return self.nothing_selected(p, cx).into_any_element() };
         let Some(session) = self.by_id.get(&detail.id).cloned() else {
-            return self.nothing_selected(end, p, cx).into_any_element();
+            return self.nothing_selected(p, cx).into_any_element();
         };
 
         // The latest of your messages that has scrolled out of view, pinned above the replies to it.
@@ -108,7 +105,6 @@ impl Logbook {
             .size_full()
             .min_w_0()
             .min_h_0()
-            .child(self.pane_header("detail-title", String::new(), 20., 12., end))
             .child(
                 div()
                     .relative()
@@ -122,25 +118,7 @@ impl Logbook {
             .into_any_element()
     }
 
-    /// The header's right end: the update pill, About and the window controls.
-    pub fn header_end(&self, wide: bool, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let p = self.pal;
-        div()
-            .flex()
-            .flex_none()
-            .items_center()
-            .gap(u(8.))
-            .self_stretch()
-            .children(self.update_pill(wide, cx))
-            .child(
-                icon_button("about", "help", 15., 28., p, p.btn)
-                    .tooltip_text("About Logbook (?)")
-                    .on_click(cx.listener(|this, _, _, cx| this.set_about(true, cx))),
-            )
-            .child(self.window_controls(window))
-    }
-
-    /// In the toolbar once GitHub has a newer release; opens What's New. Nothing shows otherwise.
+    /// In the title bar once GitHub has a newer release; opens What's New. Nothing shows otherwise.
     pub fn update_pill(&self, wide: bool, cx: &mut Context<Self>) -> Option<impl IntoElement> {
         let p = self.pal;
         let u_ = self.update.clone()?;
@@ -190,12 +168,11 @@ impl Logbook {
         )
     }
 
-    fn nothing_selected(&self, end: impl IntoElement, p: Palette, _cx: &mut Context<Self>) -> impl IntoElement {
+    fn nothing_selected(&self, p: Palette, _cx: &mut Context<Self>) -> impl IntoElement {
         div()
             .flex()
             .flex_col()
             .size_full()
-            .child(self.pane_header("detail-title", String::new(), 20., 12., end))
             .child(
                 div().flex().flex_1().items_center().justify_center().px(u(32.)).child(
                     div()
@@ -350,6 +327,7 @@ impl Logbook {
             ),
             DItem::EditsHead => self.edits_head(cx),
             DItem::Diff(di) => self.diff_line(di),
+            DItem::Picture => self.picture(),
         };
         // Entries are laid out with only the list's width to go on, so each takes all of it.
         div().w_full().child(el).into_any_element()
@@ -950,6 +928,60 @@ impl Logbook {
                             .child(f.path.clone()),
                     )
                     .child(self.counts(f.added, f.removed)),
+            )
+            .into_any_element()
+    }
+
+    /// An image the session keeps, drawn as it is in a card like an edit's: never wider than the column or
+    /// than the image itself, and the shape of the image at any width.
+    fn picture(&self) -> AnyElement {
+        let p = self.pal;
+        let Some(pic) = self.detail.as_ref().and_then(|d| d.picture.clone()) else { return div().into_any_element() };
+        let modified = std::fs::metadata(&pic.path).and_then(|m| m.modified()).ok();
+        let ts = modified.map(|t| chrono::DateTime::<chrono::Utc>::from(t).to_rfc3339());
+        div()
+            .w_full()
+            .flex()
+            .justify_center()
+            .px(u(20.))
+            .pb(u(14.))
+            .child(
+                div()
+                    .w_full()
+                    .max_w(u(840.))
+                    .flex()
+                    .flex_col()
+                    .rounded(u(10.))
+                    .border_1()
+                    .border_color(p.line)
+                    .overflow_hidden()
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(u(10.))
+                            .border_b_1()
+                            .border_color(p.line)
+                            .bg(p.raised)
+                            .px(u(12.))
+                            .py(u(8.))
+                            .child(div().text_size(u(12.)).font_weight(MEDIUM).text_color(p.ink).child("Image"))
+                            .child(div().font_family(MONO).text_size(u(11.)).text_color(p.mute).child(pic.dimensions()))
+                            .children(ts.map(|t| {
+                                div().font_family(MONO).text_size(u(11.)).text_color(p.mute).child(clock(Some(&t)))
+                            })),
+                    )
+                    .child(
+                        div().w_full().flex().justify_center().p(u(12.)).child(
+                            div()
+                                .id("picture")
+                                .test_id("picture")
+                                .w_full()
+                                .max_w(u(pic.width as f32))
+                                .aspect_ratio(pic.aspect())
+                                .child(img(pic.path.clone()).size_full()),
+                        ),
+                    ),
             )
             .into_any_element()
     }

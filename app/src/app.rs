@@ -12,6 +12,7 @@ use logbook_app::model::format;
 use logbook_app::model::select::{self, RepoCount, Row};
 use logbook_app::model::stats::Period;
 use logbook_app::model::{self, Session};
+use logbook_app::picture::{is_picture, Picture};
 use logbook_app::transcript::{self, Marks, Message};
 use logbook_app::update::{self, UpdateInfo};
 use logbook_core::dto::{SearchHitDto, SessionFilesDto};
@@ -99,6 +100,12 @@ pub struct MdEntry {
     pub marked: Option<(String, RenderedText)>,
 }
 
+/// What opening a file on the Files tab read: the image itself, or its edits as diff lines.
+enum Opened {
+    Picture(Picture),
+    Edits(Vec<DiffItem>, bool),
+}
+
 /// One entry of the detail pane's single scrolling list. The facts, the tabs and the content all scroll
 /// together, as in the web UI, and only the entries on screen are laid out.
 #[derive(Clone)]
@@ -117,6 +124,8 @@ pub enum DItem {
     Footnote,
     EditsHead,
     Diff(DiffItem),
+    /// The opened file, an image, as it is.
+    Picture,
     Pad,
 }
 
@@ -141,6 +150,8 @@ pub struct Detail {
     pub edits: Option<Arc<Vec<DiffItem>>>,
     pub edits_empty: bool,
     pub edits_error: Option<String>,
+    /// The opened file as a picture, when it's an image the agent keeps (instead of `edits`).
+    pub picture: Option<Picture>,
 }
 
 impl Detail {
@@ -163,6 +174,7 @@ impl Detail {
             edits: None,
             edits_empty: false,
             edits_error: None,
+            picture: None,
         }
     }
 }
@@ -840,6 +852,7 @@ impl Logbook {
         d.edits = None;
         d.edits_empty = false;
         d.edits_error = None;
+        d.picture = None;
         let id = d.id.clone();
         self.rebuild_detail(true);
         cx.notify();
@@ -849,9 +862,18 @@ impl Logbook {
             let (want_id, want_path) = (id.clone(), path.clone());
             let result = cx
                 .background_spawn(async move {
+                    // An image the agent keeps is shown as it is; anything else as its edits.
+                    let picture =
+                        is_picture(&path).then(|| service.attached_file(&id, &path)).flatten().and_then(Picture::read);
+                    if let Some(picture) = picture {
+                        return Ok(Opened::Picture(picture));
+                    }
                     service
                         .file_edits(&id, &path)
-                        .map(|e| flatten_edits(&e))
+                        .map(|e| {
+                            let (items, empty) = flatten_edits(&e);
+                            Opened::Edits(items, empty)
+                        })
                         .ok_or_else(|| format!("session {id} not found"))
                 })
                 .await;
@@ -862,7 +884,11 @@ impl Logbook {
                     return;
                 };
                 match result {
-                    Ok((items, empty)) => {
+                    Ok(Opened::Picture(picture)) => {
+                        d.picture = Some(picture);
+                        d.edits = Some(Arc::new(Vec::new()));
+                    }
+                    Ok(Opened::Edits(items, empty)) => {
                         d.edits = Some(Arc::new(items));
                         d.edits_empty = empty;
                     }
@@ -937,6 +963,7 @@ impl Logbook {
                         match (&d.edits_error, &d.edits) {
                             (Some(e), _) => items.push(DItem::Message(format!("Couldn’t read the edits: {e}"))),
                             (None, None) => items.push(DItem::Skeleton),
+                            (None, Some(_)) if d.picture.is_some() => items.push(DItem::Picture),
                             (None, Some(edits)) if d.edits_empty => {
                                 let _ = edits;
                                 items.push(DItem::Message(if session.is_some_and(|s| s.source_deleted_at.is_some()) {

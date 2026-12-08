@@ -14,8 +14,9 @@ webview. Laid out like [DevFlow](../ado-hooks): sidebar, list, detail.
 - **Agents**: with sessions from both agents, filter to one from the sidebar (`Alt+1`, `Alt+2`).
 - **Repositories**: filter to one repository from the sidebar.
 - **Transcript view** with session metadata.
-- **Files** (Claude Code): the files a session created and edited, with lines added and removed,
-  each edit as a diff, and the shell commands that may have changed other files.
+- **Files**: the files a Claude Code session created and edited, with lines added and removed,
+  each edit as a diff, and the shell commands that may have changed other files; and the files a
+  Copilot CLI session keeps in its `files/` folder, with images shown as pictures.
 - **Stats** (`5`): sessions, messages and streaks for the last 7 days, 30 days or 26 weeks; a
   day-by-day activity map; when you start sessions; agents and top repositories; and a few
   highlights, like your chattiest session. New sessions appear live while it's open.
@@ -27,7 +28,7 @@ webview. Laid out like [DevFlow](../ado-hooks): sidebar, list, detail.
 - **Kept copies**: Claude Code deletes transcripts after 30 days (`cleanupPeriodDays`). Logbook
   keeps its own copy of every conversation it has read, so those sessions stay searchable and
   readable, marked "source deleted". They can't be resumed.
-- **Updates**: when a new release is out, **Update** appears in the toolbar. **What's New** shows
+- **Updates**: when a new release is out, **Update** appears in the title bar. **What's New** shows
   its release notes, and **Update now** downloads it, checks its signature, installs it and restarts.
 
 ![The Files tab: the files a Claude Code session created and edited](docs/screenshots/files-dark.webp)

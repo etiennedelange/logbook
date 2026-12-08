@@ -36,15 +36,16 @@ impl Logbook {
         }
         let sub = sub.join(", ");
 
-        let header_end = self.repo.is_some().then(|| {
+        let all_repos = self.repo.is_some().then(|| {
             div()
                 .id("all-repos")
                 .test_id("all-repos")
+                .flex_none()
                 .rounded(u(6.))
                 .bg(p.btn)
-                .px(u(9.))
-                .py(u(4.))
-                .text_size(u(12.))
+                .px(u(8.))
+                .py(u(2.))
+                .text_size(u(11.5))
                 .text_color(p.soft)
                 .cursor_pointer()
                 .hover(move |s| s.bg(p.btn_hover))
@@ -127,15 +128,18 @@ impl Logbook {
             .bg(p.list)
             .border_r_1()
             .border_color(p.line)
-            .child(self.pane_header(
-                "list-title",
-                String::new(),
-                16.,
-                16.,
-                header_end.map(IntoElement::into_any_element).unwrap_or_else(|| div().into_any_element()),
-            ))
             .child(div().flex_none().px(u(12.)).pb(u(6.)).pt(u(12.)).child(search).when(!sub.is_empty(), |d| {
-                d.child(div().mt(u(8.)).px(u(4.)).truncate().text_size(u(12.)).text_color(p.mute).child(sub))
+                // The counts, and the way out of a repository filter beside them.
+                d.child(
+                    div()
+                        .mt(u(8.))
+                        .px(u(4.))
+                        .flex()
+                        .items_center()
+                        .gap(u(8.))
+                        .child(div().flex_1().min_w_0().truncate().text_size(u(12.)).text_color(p.mute).child(sub))
+                        .children(all_repos),
+                )
             }))
             .child(div().flex_1().min_h_0().when(self.searching, |d| d.opacity(0.6)).child(body))
     }

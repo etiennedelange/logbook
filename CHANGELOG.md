@@ -8,6 +8,10 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - **Copilot CLI sessions show their attached files.** The files a session keeps in its `files/` folder (notes, scripts, reports) now appear on the Files tab, and each opens as a diff of its contents.
+- **Images open as pictures.** A screenshot or other image a Copilot CLI session keeps in its `files/` folder opens on the Files tab as the image itself, with its size, instead of an empty diff.
+
+### Changed
+- **One title bar across the window.** The top of the window is a single bar, as in other Windows apps: the Logbook icon and name at the start, and the update pill, About and full-height minimise, maximise and close buttons at the end. The sidebar, list and session start below it.
 
 ## [0.6.8] - 2026-11-16
 

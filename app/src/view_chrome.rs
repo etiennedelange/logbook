@@ -1,5 +1,5 @@
-//! Pieces every pane shares: the 32px header that doubles as the title bar, the window's caption
-//! buttons, plain buttons, and the search box.
+//! The window's chrome and the pieces every pane shares: the title bar and its caption buttons, plain
+//! buttons, and the search box.
 
 use crate::app::Logbook;
 use crate::theme::Palette;
@@ -8,11 +8,9 @@ use gpui_kit::component::input::Input;
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
-/// A caption button's width: narrower than Windows 11's 46px, to keep the header compact.
-const CAPTION_W: f32 = 36.0;
-
-/// Pane top bar height. Every pane uses the same height so their bottom borders line up.
-pub const HEADER_H: f32 = 32.0;
+/// A caption button's width and the title bar's height, as Windows 11 draws them.
+const CAPTION_W: f32 = 46.0;
+pub const TITLEBAR_H: f32 = 36.0;
 
 /// Makes an element move the window when dragged. On Windows the system does it from the element's hit
 /// region; elsewhere GPUI starts the move itself.
@@ -30,29 +28,51 @@ pub fn drag_region(el: Stateful<Div>) -> Stateful<Div> {
 }
 
 impl Logbook {
-    /// A pane's header: its title (a drag region) and whatever `end` puts after it.
-    pub fn pane_header(&self, id: &'static str, title: String, pl: f32, pr: f32, end: impl IntoElement) -> Div {
+    /// The window's title bar, one strip across the whole window as Windows apps draw it: the app's icon and
+    /// name at the start (a drag region, as is all of the empty bar), then the update pill, About and the
+    /// caption buttons at the end. The window has no native title bar.
+    pub fn title_bar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let p = self.pal;
+        let wide = window.viewport_size().width / self.zoom.max(0.1) >= px(1400.);
         div()
             .flex()
             .flex_none()
             .items_center()
-            .gap(u(10.))
-            .h(u(HEADER_H))
-            .pl(u(pl))
-            .pr(u(pr))
+            .w_full()
+            .h(u(TITLEBAR_H))
+            .bg(p.side)
             .border_b_1()
             .border_color(p.line)
             .child(
-                drag_region(div().id(id)).flex_1().min_w_0().h_full().flex().items_center().child(
-                    div().truncate().text_size(u(14.)).font_weight(MEDIUM).line_height(relative(1.2)).child(title),
-                ),
+                drag_region(div().id("titlebar").test_id("titlebar"))
+                    .flex_1()
+                    .min_w_0()
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .gap(u(8.))
+                    .pl(u(14.))
+                    .child(icon("logbook", 15., p.accent_text))
+                    .child(div().text_size(u(12.)).text_color(p.soft).child("Logbook")),
             )
-            .child(end)
+            .child(
+                div()
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .gap(u(6.))
+                    .h_full()
+                    .children(self.update_pill(wide, cx))
+                    .child(
+                        icon_button("about", "help", 15., 28., p, p.side_hover)
+                            .tooltip_text("About Logbook (?)")
+                            .on_click(cx.listener(|this, _, _, cx| this.set_about(true, cx))),
+                    )
+                    .child(self.window_controls(window)),
+            )
     }
 
-    /// Minimise, maximise and close. The window has no native title bar; the pane headers are the title
-    /// bar, so these sit inline at the end of the last one, as Windows 11's caption buttons do.
+    /// Minimise, maximise and close, the full height of the title bar at its end, as Windows 11's are.
     pub fn window_controls(&self, window: &Window) -> impl IntoElement {
         let p = self.pal;
         let maximized = window.is_maximized();
@@ -67,15 +87,13 @@ impl Logbook {
                 .items_center()
                 .justify_center()
                 .text_color(p.soft)
-                .hover(
-                    move |s| {
-                        if close {
-                            s.bg(rgb(0xc42b1c)).text_color(white())
-                        } else {
-                            s.bg(p.btn).text_color(p.ink)
-                        }
-                    },
-                )
+                .hover(move |s| {
+                    if close {
+                        s.bg(rgb(0xc42b1c)).text_color(white())
+                    } else {
+                        s.bg(p.side_hover).text_color(p.ink)
+                    }
+                })
                 .window_control_area(area)
                 .child(svg().path(SharedString::from(format!("icons/{glyph}.svg"))).size(u(10.)).text_color(p.soft));
             // Off Windows nothing handles the hit region, so the buttons act on click.
@@ -91,8 +109,6 @@ impl Logbook {
             .flex()
             .flex_none()
             .self_stretch()
-            .ml(u(2.))
-            .mr(u(-12.))
             .child(button("win-min", "win-min", WindowControlArea::Min, false))
             .child(button("win-max", if maximized { "win-restore" } else { "win-max" }, WindowControlArea::Max, false))
             .child(button("win-close", "win-close", WindowControlArea::Close, true))

@@ -3716,6 +3716,7 @@ dependencies = [
  "dirs 7.0.0",
  "gpui-kit",
  "gpui-pre",
+ "imagesize 0.14.0",
  "logbook-core",
  "minisign-verify",
  "serde",

@@ -62,7 +62,7 @@ impl Logbook {
                 })
         };
 
-        let mut ranges = div().flex().flex_none().flex_col().gap(u(2.)).px(u(8.)).pb(u(8.)).pt(u(4.));
+        let mut ranges = div().flex().flex_none().flex_col().gap(u(2.)).px(u(8.)).pb(u(8.)).pt(u(10.));
         for r in RANGES.iter() {
             let (key, count) = (r.key, self.range_counts.get(&r.key).copied().unwrap_or(0));
             ranges = ranges.child(
@@ -319,17 +319,8 @@ impl Logbook {
             .h_full()
             .min_h_0()
             .bg(p.side)
-            .child(
-                div()
-                    .flex()
-                    .flex_none()
-                    .items_center()
-                    .h(u(HEADER_H))
-                    .border_b_1()
-                    .border_color(p.line)
-                    // Nothing to read here: the bar only moves the window.
-                    .child(drag_region(div().id("brand")).flex_1().h_full()),
-            )
+            .border_r_1()
+            .border_color(p.line)
             .child(ranges)
             .children(agents)
             .children(repos)

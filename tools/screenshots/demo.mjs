@@ -8,8 +8,9 @@
  *
  * Every time is relative to when this runs, as the old mock's were, so a shot always says "4m" and "Today".
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MIN = 1;
 const H = 60 * MIN;
@@ -28,6 +29,8 @@ export const FILES_SESSION = 'Split the indexer into sources';
 export const DELETED_SESSION = 'Postcard schema bump to v4';
 export const DELETED_FILE_ID = '4f5a6b7c-8d9e-4f0a-a1b2-c3d4e5f6a794';
 export const EDITED_FILE = 'core\\src\\indexer.rs';
+/** The screenshot a Copilot session keeps in its `files/` folder, which the Files tab shows as a picture. */
+export const KEPT_IMAGE = 'files/visual/staging-dashboard.png';
 
 const iso = (minsAgo) => new Date(Date.now() - minsAgo * 60_000).toISOString();
 
@@ -57,7 +60,8 @@ function pad(messages, total, updatedAgo) {
   return out;
 }
 
-function copilot(root, { id, name, folderKey, branch, updated, created, count, messages }) {
+/** `files` are copied into the session's `files/` folder: { 'files/visual/x.png': source path }. */
+function copilot(root, { id, name, folderKey, branch, updated, created, count, messages, files = {} }) {
   const [repository, cwd] = FOLDERS[folderKey];
   folder(root, FOLDERS[folderKey]);
   const dir = join(root, 'copilot', 'session-state', id);
@@ -70,6 +74,10 @@ function copilot(root, { id, name, folderKey, branch, updated, created, count, m
     events.push({ type: role === 'user' ? 'user.message' : 'assistant.message', timestamp: iso(ago), data: { content: text } });
   }
   write(join(dir, 'events.jsonl'), `${events.map((e) => JSON.stringify(e)).join('\n')}\n`);
+  for (const [path, source] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    copyFileSync(source, join(dir, path));
+  }
 }
 
 function claude(root, { id, name, folderKey, branch, updated, created, count, messages, edits = [] }) {
@@ -133,6 +141,7 @@ export function writeDemoHome(root, { history = false } = {}) {
     updated: 3 * H,
     created: 5 * H,
     count: 22,
+    files: { [KEPT_IMAGE]: join(dirname(fileURLToPath(import.meta.url)), 'staging-dashboard.png') },
     messages: [
       ['user', 'please build the env config for staging, same shape as prod', 5 * H],
       ['assistant', 'Sure, working on it now. I\u2019ll mirror `env/prod.json` into `env/staging.json` and point it at the staging API host.', 5 * H - 2],

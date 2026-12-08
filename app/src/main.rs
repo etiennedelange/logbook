@@ -176,6 +176,7 @@ impl Render for Logbook {
             .relative()
             .size_full()
             .flex()
+            .flex_col()
             .bg(p.bg)
             .text_color(p.ink)
             .font_family(SANS)
@@ -190,8 +191,8 @@ impl Render for Logbook {
                     cx.stop_propagation();
                 }
             }))
-            .child(sidebar)
-            .child(panes)
+            .child(self.title_bar(window, cx))
+            .child(div().flex().flex_1().min_h_0().w_full().child(sidebar).child(panes))
             .children(about)
             .children(whats_new)
             .children(notice)
