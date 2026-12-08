@@ -110,6 +110,17 @@ impl SessionService {
         Some(source.file_edits(&record, path).into_iter().map(FileEditDto::from).collect())
     }
 
+    /// Where one of the session's `files` is on disk, when the agent keeps it itself (a Copilot
+    /// session's `files/` folder), to show it as it is. `None` for an unknown id, a path the agent
+    /// doesn't keep, or a session whose source was deleted.
+    pub fn attached_file(&self, id: &str, path: &str) -> Option<PathBuf> {
+        let (record, source) = self.session(id)?;
+        if record.source_deleted_at.is_some() {
+            return None;
+        }
+        source.attached_file(&record, path)
+    }
+
     /// How to resume a session. `None` for an unknown id, or one whose native id isn't safe
     /// to put on a command line. A session whose source was deleted still has a command (for
     /// Copy), though the agent can no longer resume it.

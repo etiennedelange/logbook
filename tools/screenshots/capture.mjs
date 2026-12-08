@@ -20,7 +20,7 @@ import { copyFileSync, existsSync, mkdirSync, rmSync, unlinkSync, writeFileSync 
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { DELETED_FILE_ID, DELETED_SESSION, EDITED_FILE, writeDemoHome } from './demo.mjs';
+import { DELETED_FILE_ID, DELETED_SESSION, EDITED_FILE, KEPT_IMAGE, writeDemoHome } from './demo.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -34,9 +34,10 @@ const SCALE = 2;
 const SCREEN = '2400x1600x24';
 const ORIGIN = { x: 20, y: 20 };
 
-// Regions of the window, in CSS pixels. The list pane starts after the 220px sidebar and ends at 603.
-const LIST_AND_DETAIL = { x: 220, y: 0, width: 960, height: 520 };
-const LIST_ONLY = { x: 220, y: 0, width: 383, height: 240 };
+// Regions of the window, in CSS pixels, below the 36px title bar (and its border). The list pane starts after the
+// 220px sidebar and ends at 603.
+const LIST_AND_DETAIL = { x: 220, y: 37, width: 960, height: 520 };
+const LIST_ONLY = { x: 220, y: 37, width: 383, height: 240 };
 
 /**
  * Steps to reach a scene, after the app has loaded (the first Down selects the first row):
@@ -54,6 +55,8 @@ const SCENES = {
   // The Files tab of a Claude Code session: what it created and edited, and one file's edits.
   files: { steps: [{ key: 'alt+2' }, { key: 'Down' }], env: { LOGBOOK_DEV_TAB: 'files' } },
   'file-edits': { steps: [{ key: 'alt+2' }, { key: 'Down' }], env: { LOGBOOK_DEV_TAB: 'files', LOGBOOK_DEV_FILE: EDITED_FILE } },
+  // An image a Copilot session kept in its `files/` folder, shown as a picture (Copilot's second session).
+  'file-image': { steps: [{ key: 'alt+1' }, { key: 'Down' }, { key: 'Down' }], env: { LOGBOOK_DEV_TAB: 'files', LOGBOOK_DEV_FILE: KEPT_IMAGE } },
   // The sidebar's Sources popover: each agent's folder, its sessions, and the kept Claude session.
   sources: { steps: [{ key: 'Down' }, { click: [53, 736] }] },
   // An update on offer: the toolbar pill and What's New with the release notes.
@@ -88,7 +91,7 @@ const CLIPS = {
 
 /** The files the README and the site show; the rest are for looking at after a change. */
 const PUBLISHED = [
-  'browse', 'agents', 'files', 'file-edits', 'search', 'search-detail', 'search-narrow', 'browse-narrow', 'whats-new', 'stats',
+  'browse', 'agents', 'files', 'file-edits', 'file-image', 'search', 'search-detail', 'search-narrow', 'browse-narrow', 'whats-new', 'stats',
 ].flatMap((n) => [`${n}-dark.webp`, `${n}-light.webp`]).concat(['search-clip-dark.webm', 'search-clip-light.webm']);
 
 // The hairline drawn around a whole-window shot: the app's own border colour per theme.

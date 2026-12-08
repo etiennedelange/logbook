@@ -48,9 +48,7 @@ impl Logbook {
 
     pub fn stats_pane(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let p = self.pal;
-        let wide = window.viewport_size().width / self.zoom.max(0.1) >= px(1400.);
         let two_cols = window.viewport_size().width / self.zoom.max(0.1) < px(1100.);
-        let end = self.header_end(wide, window, cx);
         let stats = self.stats();
         let stats = &*stats;
         let days = PERIODS.iter().find(|x| x.key == self.stats_period).unwrap();
@@ -156,7 +154,6 @@ impl Logbook {
             .min_h_0()
             .h_full()
             .bg(p.bg)
-            .child(self.pane_header("stats-title", "Stats".into(), 24., 12., end))
             .child(
                 div().relative().flex_1().min_h_0().child(
                     div()
@@ -171,8 +168,15 @@ impl Logbook {
                                 .gap(u(12.))
                                 .px(u(24.))
                                 .pb(u(24.))
-                                .pt(u(16.))
-                                .child(div().text_size(u(13.)).text_color(p.mute).child(sub))
+                                .pt(u(20.))
+                                .child(
+                                    div()
+                                        .flex()
+                                        .flex_col()
+                                        .gap(u(4.))
+                                        .child(div().text_size(u(18.)).font_weight(SEMIBOLD).text_color(p.ink).child("Stats"))
+                                        .child(div().text_size(u(13.)).text_color(p.mute).child(sub)),
+                                )
                                 .when(!self.sessions.is_empty(), |d| {
                                     d.child(
                                         div()

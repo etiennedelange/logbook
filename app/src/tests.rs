@@ -85,6 +85,14 @@ fn claude(home: &Path, id: &str, cwd: &str, hours_ago: f64, prompt: &str, reply:
     path
 }
 
+/// A real 4×3 PNG, so the window can draw it.
+const PNG_4X3: [u8; 75] = [
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00,
+    0x04, 0x00, 0x00, 0x00, 0x03, 0x08, 0x06, 0x00, 0x00, 0x00, 0xb4, 0xf4, 0xae, 0xc6, 0x00, 0x00, 0x00, 0x12, 0x49,
+    0x44, 0x41, 0x54, 0x78, 0x9c, 0x63, 0x38, 0x51, 0xa1, 0xf1, 0x1f, 0x19, 0x33, 0x10, 0x14, 0x00, 0x00, 0xdd, 0x71,
+    0x1c, 0xd5, 0x1c, 0xbc, 0x44, 0x82, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
+];
+
 fn fixture() -> &'static Fixture {
     static F: OnceLock<Fixture> = OnceLock::new();
     F.get_or_init(|| {
@@ -125,6 +133,11 @@ fn fixture() -> &'static Fixture {
             30.0,
             &[("user", "refactor the indexer"), ("assistant", "done")],
         );
+        // Copilot keeps files a session makes in its `files/` folder: an image, and a note.
+        let kept = home.join("copilot/session-state/c0000000-0000-0000-0000-000000000003/files");
+        std::fs::create_dir_all(kept.join("visual")).unwrap();
+        std::fs::write(kept.join("visual/home.png"), PNG_4X3).unwrap();
+        write(&kept.join("notes.md"), "# Indexer\nsplit the scan\n");
         copilot(
             &home,
             "c0000000-0000-0000-0000-000000000004",
@@ -457,6 +470,31 @@ fn the_files_tab_lists_what_a_session_changed_and_shows_each_edit_as_a_diff(cx: 
 }
 
 #[gpui::test]
+fn an_image_a_copilot_session_kept_opens_as_a_picture_not_a_diff(cx: &mut TestAppContext) {
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut app = open(cx);
+    app.open_session("Refactor the indexer");
+    app.click("tab-files");
+    let paths = app.read(|v| {
+        v.detail.as_ref().and_then(|d| d.files.as_ref()).map(|f| f.files.iter().map(|x| x.path.clone()).collect::<Vec<_>>())
+    });
+    assert_eq!(paths, Some(vec!["files/notes.md".to_string(), "files/visual/home.png".to_string()]));
+    app.click("file:1");
+    assert!(app.detail_items().iter().any(|i| matches!(i, DItem::Picture)), "{:?}", app.detail_items().len());
+    assert!(!app.detail_items().iter().any(|i| matches!(i, DItem::Diff(_) | DItem::Message(_))));
+    let pic = app.read(|v| v.detail.as_ref().and_then(|d| d.picture.clone())).expect("the picture is read");
+    assert_eq!((pic.width, pic.height), (4, 3));
+    // Drawn at its own size and shape: 4 × 3 points, not stretched to the column.
+    let b = app.bounds("picture").expect("the picture is on screen");
+    assert!((b.size.width / b.size.height - 4. / 3.).abs() < 0.01, "{b:?}");
+    // A text file next to it still opens as a diff.
+    app.click("edits-back");
+    app.click("file:0");
+    assert!(app.detail_items().iter().any(|i| matches!(i, DItem::Diff(_))));
+    assert_eq!(app.read(|v| v.detail.as_ref().map(|d| d.picture.is_some())), Some(false));
+}
+
+#[gpui::test]
 fn the_search_for_a_file_name_opens_on_the_files_tab(cx: &mut TestAppContext) {
     let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let mut app = open(cx);
@@ -486,6 +524,24 @@ fn stats_opens_with_5_and_esc_goes_back(cx: &mut TestAppContext) {
     app.keys("5");
     app.click("nav:Today");
     assert!(app.read(|v| v.view == app::View::Sessions && v.range == Range::Today));
+}
+
+#[gpui::test]
+fn one_title_bar_runs_across_the_whole_window_with_the_caption_buttons_at_its_end(cx: &mut TestAppContext) {
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut app = open(cx);
+    app.open_session("Refactor the indexer");
+    let bar = app.bounds("titlebar").expect("the title bar");
+    let close = app.bounds("win-close").expect("the close button");
+    // The drag region starts at the window's left edge and runs up to the buttons, which end at its right edge.
+    assert_eq!(bar.origin.x, px(0.));
+    assert_eq!(bar.origin.y, px(0.));
+    assert_eq!(close.origin.y, px(0.));
+    assert_eq!(close.size.height, bar.size.height, "the buttons are as tall as the bar");
+    assert_eq!(close.origin.x + close.size.width, px(1200.));
+    // About sits in the bar; the sidebar starts below it.
+    assert!(app.bounds("about").is_some_and(|b| b.origin.y < bar.size.height));
+    assert!(app.bounds("nav:All sessions").unwrap().origin.y >= bar.size.height);
 }
 
 #[gpui::test]

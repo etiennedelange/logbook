@@ -68,13 +68,18 @@ impl Source for Copilot {
 
     /// Only a path from the scan of `files/` is read: the caller's path is never joined.
     fn file_edits(&self, record: &SessionRecord, path: &str) -> Vec<FileEdit> {
-        let found = scan_files(Path::new(&record.path));
-        let Some((_, full)) = found.iter().find(|(rel, _)| rel == path) else { return Vec::new() };
+        let Some(full) = self.attached_file(record, path) else { return Vec::new() };
+        let full = full.as_path();
         let Ok(bytes) = std::fs::read(full) else { return Vec::new() };
         let Ok(text) = String::from_utf8(bytes) else { return Vec::new() };
         let timestamp = std::fs::metadata(full).and_then(|m| m.modified()).ok().map(chrono::DateTime::from);
         let (hunks, truncated) = changes::created_hunk(&text);
         vec![FileEdit { created: true, timestamp, hunks, truncated }]
+    }
+
+    /// Only a path from the scan of `files/`: the caller's path is never joined.
+    fn attached_file(&self, record: &SessionRecord, path: &str) -> Option<PathBuf> {
+        scan_files(Path::new(&record.path)).into_iter().find(|(rel, _)| rel == path).map(|(_, full)| full)
     }
 
     fn resume(&self, record: &SessionRecord) -> Option<Resume> {

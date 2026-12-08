@@ -34,6 +34,13 @@ pub trait Source: Send + Sync {
         Vec::new()
     }
 
+    /// Where `path` (as `SessionRecord::files` has it) is on disk, for a file the agent keeps itself
+    /// (a Copilot session's `files/` folder), so it can be shown as it is, an image say. `None` for
+    /// files the session edited in place, and for any path the agent's own scan doesn't list.
+    fn attached_file(&self, _record: &SessionRecord, _path: &str) -> Option<PathBuf> {
+        None
+    }
+
     /// The command that resumes the session in the agent's own CLI. `None` when the session's
     /// id isn't safe to put on a command line.
     fn resume(&self, record: &SessionRecord) -> Option<Resume>;

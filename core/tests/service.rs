@@ -210,6 +210,11 @@ step one
     assert_eq!(edits[0].hunks[0].lines, vec!["+# Rollout", "+step one"]);
     assert!(service.file_edits("copilot:sess-1", "files/../workspace.yaml").unwrap().is_empty());
 
+    // The file itself, for showing it as it is (an image): only a path from the scan.
+    assert_eq!(service.attached_file("copilot:sess-1", "files/blob.bin"), Some(files.join("blob.bin")));
+    assert_eq!(service.attached_file("copilot:sess-1", "files/../workspace.yaml"), None);
+    assert_eq!(service.attached_file("nope", "files/blob.bin"), None);
+
     std::fs::write(files.join("later.txt"), "hello").unwrap();
     service.rebuild().unwrap();
     assert_eq!(service.files("copilot:sess-1").unwrap().files.len(), 4);
