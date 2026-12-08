@@ -7,12 +7,12 @@ use gpui_kit::base::{RenderedText, TextViewState};
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::*;
 use logbook_app::diff::{flatten_edits, DiffItem};
-use logbook_app::picture::{is_picture, Picture};
 use logbook_app::model::agents::{self, SourceInfo};
 use logbook_app::model::format;
 use logbook_app::model::select::{self, RepoCount, Row};
 use logbook_app::model::stats::Period;
 use logbook_app::model::{self, Session};
+use logbook_app::picture::{is_picture, Picture};
 use logbook_app::transcript::{self, Marks, Message};
 use logbook_app::update::{self, UpdateInfo};
 use logbook_core::dto::{SearchHitDto, SessionFilesDto};
@@ -863,10 +863,8 @@ impl Logbook {
             let result = cx
                 .background_spawn(async move {
                     // An image the agent keeps is shown as it is; anything else as its edits.
-                    let picture = is_picture(&path)
-                        .then(|| service.attached_file(&id, &path))
-                        .flatten()
-                        .and_then(Picture::read);
+                    let picture =
+                        is_picture(&path).then(|| service.attached_file(&id, &path)).flatten().and_then(Picture::read);
                     if let Some(picture) = picture {
                         return Ok(Opened::Picture(picture));
                     }

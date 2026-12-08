@@ -87,15 +87,13 @@ impl Logbook {
                 .items_center()
                 .justify_center()
                 .text_color(p.soft)
-                .hover(
-                    move |s| {
-                        if close {
-                            s.bg(rgb(0xc42b1c)).text_color(white())
-                        } else {
-                            s.bg(p.side_hover).text_color(p.ink)
-                        }
-                    },
-                )
+                .hover(move |s| {
+                    if close {
+                        s.bg(rgb(0xc42b1c)).text_color(white())
+                    } else {
+                        s.bg(p.side_hover).text_color(p.ink)
+                    }
+                })
                 .window_control_area(area)
                 .child(svg().path(SharedString::from(format!("icons/{glyph}.svg"))).size(u(10.)).text_color(p.soft));
             // Off Windows nothing handles the hit region, so the buttons act on click.

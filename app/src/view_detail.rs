@@ -966,13 +966,7 @@ impl Logbook {
                             .px(u(12.))
                             .py(u(8.))
                             .child(div().text_size(u(12.)).font_weight(MEDIUM).text_color(p.ink).child("Image"))
-                            .child(
-                                div()
-                                    .font_family(MONO)
-                                    .text_size(u(11.))
-                                    .text_color(p.mute)
-                                    .child(pic.dimensions()),
-                            )
+                            .child(div().font_family(MONO).text_size(u(11.)).text_color(p.mute).child(pic.dimensions()))
                             .children(ts.map(|t| {
                                 div().font_family(MONO).text_size(u(11.)).text_color(p.mute).child(clock(Some(&t)))
                             })),

@@ -146,54 +146,48 @@ impl Logbook {
                 .into_any_element()
         };
 
-        div()
-            .flex()
-            .flex_col()
-            .flex_1()
-            .min_w_0()
-            .min_h_0()
-            .h_full()
-            .bg(p.bg)
-            .child(
-                div().relative().flex_1().min_h_0().child(
-                    div()
-                        .id("stats-scroll")
-                        .size_full()
-                        .overflow_y_scroll()
-                        .track_scroll(&self.stats_scroll)
-                        .child(
-                            div()
-                                .flex()
-                                .flex_col()
-                                .gap(u(12.))
-                                .px(u(24.))
-                                .pb(u(24.))
-                                .pt(u(20.))
-                                .child(
+        div().flex().flex_col().flex_1().min_w_0().min_h_0().h_full().bg(p.bg).child(
+            div().relative().flex_1().min_h_0().child(
+                div()
+                    .id("stats-scroll")
+                    .size_full()
+                    .overflow_y_scroll()
+                    .track_scroll(&self.stats_scroll)
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(u(12.))
+                            .px(u(24.))
+                            .pb(u(24.))
+                            .pt(u(20.))
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(u(4.))
+                                    .child(
+                                        div().text_size(u(18.)).font_weight(SEMIBOLD).text_color(p.ink).child("Stats"),
+                                    )
+                                    .child(div().text_size(u(13.)).text_color(p.mute).child(sub)),
+                            )
+                            .when(!self.sessions.is_empty(), |d| {
+                                d.child(
                                     div()
                                         .flex()
-                                        .flex_col()
-                                        .gap(u(4.))
-                                        .child(div().text_size(u(18.)).font_weight(SEMIBOLD).text_color(p.ink).child("Stats"))
-                                        .child(div().text_size(u(13.)).text_color(p.mute).child(sub)),
+                                        .flex_wrap()
+                                        .items_center()
+                                        .gap_x(u(16.))
+                                        .gap_y(u(8.))
+                                        .child(period_group)
+                                        .child(div().ml_auto().children(live)),
                                 )
-                                .when(!self.sessions.is_empty(), |d| {
-                                    d.child(
-                                        div()
-                                            .flex()
-                                            .flex_wrap()
-                                            .items_center()
-                                            .gap_x(u(16.))
-                                            .gap_y(u(8.))
-                                            .child(period_group)
-                                            .child(div().ml_auto().children(live)),
-                                    )
-                                })
-                                .child(body),
-                        )
-                        .vertical_scrollbar(&self.stats_scroll),
-                ),
-            )
+                            })
+                            .child(body),
+                    )
+                    .vertical_scrollbar(&self.stats_scroll),
+            ),
+        )
     }
 
     /// One line at a time, worked out from the stats. Click for the next; it moves on by itself unless you're on it.

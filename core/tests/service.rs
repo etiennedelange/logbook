@@ -190,19 +190,20 @@ fn copilot_session_files_folder_shows_on_files_tab() {
     let service = bootstrap_in(&root);
     let files = root.join("session-state").join("sess-1").join("files");
     std::fs::create_dir_all(files.join("sub")).unwrap();
-    std::fs::write(files.join("notes.md"), "# Rollout
+    std::fs::write(
+        files.join("notes.md"),
+        "# Rollout
 step one
-").unwrap();
+",
+    )
+    .unwrap();
     std::fs::write(files.join("sub").join("run.ps1"), "Write-Host hi").unwrap();
     std::fs::write(files.join("blob.bin"), [0xff, 0xfe, 0x00]).unwrap();
     service.rebuild().unwrap();
 
     let listed = service.files("copilot:sess-1").unwrap().files;
     let got: Vec<(&str, u32, bool)> = listed.iter().map(|f| (f.path.as_str(), f.added, f.created)).collect();
-    assert_eq!(
-        got,
-        vec![("files/blob.bin", 0, true), ("files/notes.md", 2, true), ("files/sub/run.ps1", 1, true)]
-    );
+    assert_eq!(got, vec![("files/blob.bin", 0, true), ("files/notes.md", 2, true), ("files/sub/run.ps1", 1, true)]);
 
     let edits = service.file_edits("copilot:sess-1", "files/notes.md").unwrap();
     assert_eq!(edits.len(), 1);

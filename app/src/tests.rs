@@ -476,7 +476,10 @@ fn an_image_a_copilot_session_kept_opens_as_a_picture_not_a_diff(cx: &mut TestAp
     app.open_session("Refactor the indexer");
     app.click("tab-files");
     let paths = app.read(|v| {
-        v.detail.as_ref().and_then(|d| d.files.as_ref()).map(|f| f.files.iter().map(|x| x.path.clone()).collect::<Vec<_>>())
+        v.detail
+            .as_ref()
+            .and_then(|d| d.files.as_ref())
+            .map(|f| f.files.iter().map(|x| x.path.clone()).collect::<Vec<_>>())
     });
     assert_eq!(paths, Some(vec!["files/notes.md".to_string(), "files/visual/home.png".to_string()]));
     app.click("file:1");
