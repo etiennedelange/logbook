@@ -6,6 +6,9 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- **Dependency updates.** `serde_json`, `url`, `heapless` and `pin-project-lite` are updated past their published advisories.
+
 ## [0.6.9] - 2026-12-08
 
 ### Added

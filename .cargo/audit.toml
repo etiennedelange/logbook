@@ -14,6 +14,7 @@ ignore = [
   "RUSTSEC-2025-0134", # rustls-pemfile: unmaintained (GPUI's HTTP client)
   "RUSTSEC-2026-0206", # rustybuzz: unmaintained (GPUI's SVG/text stack)
   "RUSTSEC-2026-0192", # ttf-parser: unmaintained (GPUI's SVG/text stack)
+  "RUSTSEC-2026-0543", # chrono: unmaintained, no successor yet (GPUI's base, scheduler and components use it too)
   "RUSTSEC-2026-0370", # zvariant: unmaintained (Linux-only, zbus via GPUI's portal client)
   "RUSTSEC-2026-0371", # zbus_names: unmaintained (Linux-only, zbus via GPUI's portal client)
   "RUSTSEC-2026-0372", # zvariant_derive: unmaintained (Linux-only, zbus via GPUI's portal client)
