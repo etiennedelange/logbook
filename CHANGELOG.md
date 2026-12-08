@@ -6,6 +6,8 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.9] - 2026-12-08
+
 ### Added
 - **Copilot CLI sessions show their attached files.** The files a session keeps in its `files/` folder (notes, scripts, reports) now appear on the Files tab, and each opens as a diff of its contents.
 - **Images open as pictures.** A screenshot or other image a Copilot CLI session keeps in its `files/` folder opens on the Files tab as the image itself, with its size, instead of an empty diff.

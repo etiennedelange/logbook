@@ -3708,7 +3708,7 @@ dependencies = [
 
 [[package]]
 name = "logbook"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3728,7 +3728,7 @@ dependencies = [
 
 [[package]]
 name = "logbook-core"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "anyhow",
  "chrono",
