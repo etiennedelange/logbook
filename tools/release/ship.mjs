@@ -34,7 +34,7 @@ export { hasNotes };
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = 'etiennedelange/logbook';
 // The workflows behind the required checks (ui, rust (ubuntu-latest), rust (windows-latest)); keep in
-// step with tools/release/github-settings.sh. Their runs on the PR are what auto-merge waits for.
+// step with the "Protect main" ruleset. Their runs on the PR are what auto-merge waits for.
 const CI_WORKFLOWS = ['CI'];
 // How often to look at the PR once CI is green.
 const POLL_MS = 5_000;
@@ -256,7 +256,7 @@ async function main(argv) {
       gh('pr', 'merge', '-R', REPO, String(pr.number), '--squash', '--auto');
     } catch {
       fail(
-        `couldn't turn on auto-merge for ${pr.url}.\nRun tools/release/github-settings.sh once (it allows auto-merge and sets the required checks), then run this again.`,
+        `couldn't turn on auto-merge for ${pr.url}.\nCheck that auto-merge is allowed (Settings > General) and that the "Protect main" ruleset has the required checks (Settings > Rules), then run this again.`,
       );
     }
     step('Waiting for CI (Ctrl+C is safe; run the same command again to carry on)');
