@@ -3,6 +3,8 @@
 # The first group is "unmaintained" notices (no known vulnerability) for crates GPUI itself depends on, which
 # gpui-kit pins, so they clear when GPUI moves on. The second group comes in through GPUI's Linux backend (the
 # portal client, ashpd, which uses zbus) and is not in the Windows build, which is the only one Logbook ships.
+# That group has one real vulnerability, in zbus: fixed in 6.9.0, but atspi (GPUI's accessibility crates) still
+# needs zbus 5, which has no fixed release.
 # Check with:
 #   cargo tree -i <crate> --target x86_64-pc-windows-msvc
 # Re-check on each GPUI upgrade, and drop a waiver as soon as its crate leaves Cargo.lock.
@@ -18,4 +20,5 @@ ignore = [
   "RUSTSEC-2026-0370", # zvariant: unmaintained (Linux-only, zbus via GPUI's portal client)
   "RUSTSEC-2026-0371", # zbus_names: unmaintained (Linux-only, zbus via GPUI's portal client)
   "RUSTSEC-2026-0372", # zvariant_derive: unmaintained (Linux-only, zbus via GPUI's portal client)
+  "RUSTSEC-2026-0724", # zbus: a local D-Bus peer can cut the connection (Linux-only, via GPUI; no fix in zbus 5)
 ]

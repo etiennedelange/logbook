@@ -100,8 +100,9 @@ then answers 403, so **Update now** could fail behind a shared address.
 - 0.1.1 and earlier have no updater. They need the next installer downloaded once by hand, and from then
   on they update themselves.
 - `LOGBOOK_DEV_UPDATE=1 cargo run -p logbook` offers a fake 9.9.9, to look at the pill and What's New.
-- CI builds an unsigned installer on every run (**Actions → CI → Artifacts → `logbook-installer`**), so a
-  change to the release path is seen before a release, and the exe can be tried over an installed Logbook.
+- CI builds an unsigned installer on the release PR, so a broken release path is seen before the tag, and on a
+  manual run (**Actions → CI → Run workflow**), to try the exe over an installed Logbook. It is in the run's
+  **Artifacts**, as `logbook-installer`. Other PRs skip it.
 
 ### The updater signing key
 
