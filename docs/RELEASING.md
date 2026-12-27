@@ -40,8 +40,9 @@ fix it on the release branch and run it again.
 **Actions → Cut release → Run workflow** (`cut-release.yml`) does the same without your machine, so it
 also works from a phone or a Claude session. Leave the version empty for the next patch. It runs
 `ship.mjs --yes --no-follow` on `main`, so the checks, the resuming and the PR are the same; it stops once
-the tag is pushed, and the Release run takes over. The release commit is authored by whoever started the
-run (unsigned, but it's squashed into `main` anyway).
+the tag is pushed, and the Release run takes over. The runner has no signing key and `main` requires
+signed commits, so the release commit is made through GitHub's API, which signs it
+(`tools/release/push.mjs`); its author is the token's owner.
 
 It pushes and opens the PR with the `RELEASE_TOKEN` secret, a fine-grained personal access token limited
 to this repo, with **Contents**, **Pull requests** and **Issues** set to read and write (Issues for the
