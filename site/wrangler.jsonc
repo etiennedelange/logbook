@@ -5,6 +5,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "logbook-site",
   "compatibility_date": "2026-11-02",
+  "observability": { "enabled": true, "traces": { "enabled": true } },
   "assets": {
     "directory": "./dist"
   }

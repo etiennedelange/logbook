@@ -27,6 +27,7 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CHANGELOG, changelogSection, dateUnreleased, hasNotes } from './changelog.mjs';
+import { branchHasCommits, pushBranch } from './push.mjs';
 import { SEMVER, VERSION_FILES, readVersion, setVersion } from './version.mjs';
 
 export { hasNotes };
@@ -213,7 +214,7 @@ async function main(argv) {
 
   if (!pr) {
     step(`Preparing ${branch}`);
-    if (git('ls-remote', '--heads', 'origin', branch)) {
+    if (git('ls-remote', '--heads', 'origin', branch) && branchHasCommits(root, branch)) {
       // Pushed by an earlier run that stopped before the PR.
       git('switch', '--quiet', '-C', branch, `origin/${branch}`);
     } else {
@@ -222,10 +223,10 @@ async function main(argv) {
       const changelog = join(root, CHANGELOG);
       writeFileSync(changelog, dateUnreleased(readFileSync(changelog, 'utf8'), version));
       git('add', ...VERSION_FILES, CHANGELOG);
-      // Signs as configured (commit.gpgsign).
+      // Signs as configured (commit.gpgsign); on a runner, pushBranch has GitHub sign it.
       if (!show('git', ['commit', '--quiet', '-m', `Release ${version}`]))
         fail('git commit failed (see above). Fix it and run this again.');
-      git('push', '--quiet', '-u', 'origin', branch);
+      pushBranch({ root, repo: REPO, branch });
     }
 
     step('Opening the PR');
