@@ -2,12 +2,17 @@ packages:
   - site
   - tools/screenshots
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vite-plus: 1.4.0
+  vite: npm:@voidzero-dev/vite-plus-core@1.5.1
+  vite-plus: 1.5.1
 minimumReleaseAgeExclude:
   - miniflare@5.20261101.0-beta
   - wrangler@4.156.1
 overrides:
+  # svgo 4.1.0 (via astro) still asks for css-select 6 / css-what 7, which pull in vulnerable
+  # domutils 3 / css-what 7 (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-2xp8-p559-r942 and
+  # others; fixed in domutils 4.1.0, css-what 8.1.0). Drop these once svgo moves up.
+  "svgo>css-select": "^7.0.0"
+  "svgo>css-what": "^8.1.0"
   vite@*: 'catalog:'
 peerDependencyRules:
   allowAny:
