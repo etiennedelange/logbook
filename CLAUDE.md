@@ -44,7 +44,7 @@ screenshots; `LOGBOOK_TRACE=1` prints timings; `LOGBOOK_DEV_UPDATE=1` shows the 
 
 `docs/RELEASING.md`: `pnpm release [version]`, or Actions → Cut release. Add a `CHANGELOG.md` line under
 `[Unreleased]` in the PR for anything a user would notice. Never edit a version by hand: `node tools/release/version.mjs`.
-CI builds an unsigned installer on every run (Actions → CI → Artifacts), so the release path is exercised before a release.
+CI builds an unsigned installer only on a release PR and on a manual run (Actions → CI → Run workflow), not on other PRs.
 
 ## Site
 

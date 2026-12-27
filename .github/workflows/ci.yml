@@ -70,10 +70,12 @@ jobs:
       # Keep going after a failing test binary, so one run shows every platform failure.
       - run: cargo test --workspace --locked --no-fail-fast
 
-  # The installer, built the way release.yml builds it but unsigned, so every change shows that the release
-  # path still works, and the exe can be tried (and updated over an installed Logbook) without cutting a
-  # release: Actions -> this run -> Artifacts.
+  # The installer, built the way release.yml builds it but unsigned. Only on a release PR (release/<version>,
+  # from ship.mjs), so a broken release path shows before the tag, and on a manual run (Actions -> CI -> Run
+  # workflow), to try the exe over an installed Logbook: Actions -> the run -> Artifacts.
+  # It is a required check on main: skipped by this `if` it counts as passed, but without the job no PR could merge.
   installer:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
     runs-on: windows-latest
     timeout-minutes: 60
     steps:

@@ -74,7 +74,7 @@ the update pill and What's New. `app/tools/drive.sh` runs the app in a virtual d
 screenshots (Linux; needs Xvfb, xdotool and ImageMagick).
 
 The Windows installer is made by the Tauri CLI's bundler from the built exe (`docs/RELEASING.md`); CI builds an unsigned one
-on every run (Actions → CI → Artifacts), which can be installed over a released Logbook to try the update path.
+on release PRs and manual runs (Actions → CI → Run workflow), which can be installed over a released Logbook to try the update path.
 
 Screenshots (the real app, made-up sessions, light and dark): `pnpm screenshots`, see `tools/screenshots/capture.mjs`.
 

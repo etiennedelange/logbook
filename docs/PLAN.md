@@ -191,7 +191,7 @@ Measured:
 - Linux, release build, 10,000 synthetic sessions (154 MB of transcripts): cold index 447 ms; warm start to a full list 22 ms; idle re-scan 51 ms;
   a search keystroke that matches nearly everything 20-35 ms end to end; a transcript loads in about 1 ms; idle CPU is zero.
 
-Still to check on a real install: updating a 0.6.x copy to the first GPUI release (CI builds an unsigned installer on every run, which can be
+Still to check on a real install: updating a 0.6.x copy to the first GPUI release (a manual CI run builds an unsigned installer, which can be
 installed over a released Logbook to try the in-place upgrade before releasing).
 
 ## Later, on request
