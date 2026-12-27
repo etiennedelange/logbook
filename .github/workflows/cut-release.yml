@@ -52,7 +52,8 @@ jobs:
           node-version: lts/*
           package-manager-cache: false
 
-      # The release commit is yours, as from `pnpm release`; it's squashed into main anyway.
+      # For the local commit; the one on GitHub is made through its API, as the token's owner and signed
+      # by GitHub (push.mjs).
       - name: Configure git
         env:
           ACTOR: ${{ github.actor }}
