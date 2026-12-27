@@ -142,7 +142,7 @@ sets them for you; `version.mjs` on its own is for checking, or for a version ch
 
 | What | Where |
 |------|-------|
-| Repository settings: squash merge only, auto-merge, head branches deleted after merging, rulesets for `main` (PRs only, CI must pass) and `v*` tags (can't be moved or deleted), and the release-notes labels | `tools/release/github-settings.sh`, once after `gh auth login`, and again after changing it. Its required checks are CI's job names, so rename them together |
+| Repository settings: squash merge only, auto-merge, head branches deleted after merging, rulesets `Protect main` (PRs only, CI must pass) and `release tags` (`v*` tags can't be moved or deleted), and the release-notes labels | GitHub: Settings > General, Settings > Rules > Rulesets, and Issues > Labels. The ruleset's required checks are CI's job names, so rename them together |
 | `RELEASE_TOKEN` for the Cut release workflow | fine-grained token, see above; `gh secret set RELEASE_TOKEN` |
 | Worker `logbook-site` (static assets, `site/wrangler.jsonc`), linked to this repo | first `wrangler deploy` from `site/` creates it; then the Worker's Settings > Build > Connect |
 | Build settings: root directory `site`, build command `pnpm build`, deploy command `npx wrangler deploy`; watch paths `site/*` and `docs/screenshots/*`, so a version bump doesn't publish a download link before its release | the Worker's Settings > Build |
