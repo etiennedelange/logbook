@@ -3,7 +3,7 @@
 A logbook for your coding-agent sessions from the GitHub Copilot CLI and Claude Code: search,
 browse and resume them from a desktop app.
 A native Windows app written entirely in Rust, drawn with [GPUI](https://www.gpui.rs) (Zed's UI framework): no
-webview. Laid out like [DevFlow](../ado-hooks): sidebar, list, detail.
+webview. Laid out as sidebar, list, detail.
 
 ![Logbook showing a session transcript](docs/screenshots/browse-dark.webp)
 
