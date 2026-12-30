@@ -179,7 +179,7 @@ impl Logbook {
         let cache = logbook_core::paths::index_cache_path().display().to_string();
         let cache_parent = std::path::Path::new(&cache).parent().map(|p| p.display().to_string()).unwrap_or_default();
         let stay: Vec<AnyElement> = vec![
-            para("To open instantly, Logbook keeps a small index of its own. Whenever you come back to the window, or press r, it looks for new and changed sessions and reads only those. The index is safe to delete: Logbook rebuilds it from your sessions."),
+            para("To open instantly, Logbook keeps a small index of its own. Whenever you come back to the window, or press r, it looks for new and changed sessions and reads only those. If the index is deleted, Logbook rebuilds it from the sessions your agents still have, but its copies of deleted sessions are gone."),
             {
                 let el = self.path_row(("about-path", 99), "Index", &cache, true, cx);
                 let _ = cache_parent;
@@ -208,7 +208,27 @@ impl Logbook {
                 "Resuming",
                 vec![para("Resume opens Windows Terminal in the session’s folder running the agent’s own resume command (copilot --resume=<id> or claude --resume <id>), so the conversation carries on with all its context. Copy puts that command on your clipboard instead.")],
             ))
-            .child(section("Keyboard", vec![self.shortcuts().into_any_element()]));
+            .child(section("Keyboard", vec![self.shortcuts().into_any_element()]))
+            .child(section(
+                "Licences",
+                vec![
+                    para("Logbook is open source, under the MIT License. It is built with open-source software and fonts, each under its own licence."),
+                    div()
+                        .flex()
+                        .child(
+                            div()
+                                .id("notices")
+                                .test_id("notices")
+                                .rounded(u(4.))
+                                .text_color(p.accent_text)
+                                .cursor_pointer()
+                                .hover(|s| s.underline())
+                                .on_click(cx.listener(|this, _, _, cx| this.open_notices(cx)))
+                                .child("Open the third-party notices"),
+                        )
+                        .into_any_element(),
+                ],
+            ));
 
         let panel = div()
             .child(self.dialog_header("logbook", "About Logbook", sub, "about-close", cx, |this, cx| {

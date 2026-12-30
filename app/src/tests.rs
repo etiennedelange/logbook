@@ -158,6 +158,18 @@ fn fixture() -> &'static Fixture {
             24.0 * 3.0,
             &[("user", "say a lot"), ("assistant", &long)],
         );
+        copilot(
+            &home,
+            "c0000000-0000-0000-0000-000000000006",
+            "A session with a table",
+            &work("site"),
+            "main",
+            24.0 * 4.0,
+            &[
+                ("user", "when do the emails go out?"),
+                ("assistant", "| Email | After |\n|---|---|\n| first | 1 day |\n| second | 7 days |"),
+            ],
+        );
         claude(
             &home,
             "d0000000-0000-0000-0000-000000000001",
@@ -563,6 +575,40 @@ fn about_and_the_sources_popover_open_and_close(cx: &mut TestAppContext) {
     assert!(app.read(|v| v.sources_open) && app.exists("sources-popover"));
     app.keys("escape");
     assert!(!app.read(|v| v.sources_open));
+}
+
+#[gpui::test]
+fn a_table_keeps_its_words_whole_when_zoomed(cx: &mut TestAppContext) {
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut app = open(cx);
+    app.open_session("A session with a table");
+    let mut height = |zoom: f32| {
+        let view = app.view.clone();
+        app.cx.update(|window, cx| view.update(cx, |v, cx| v.set_zoom(zoom, window, cx)));
+        app.settle();
+        f32::from(app.bounds("message:1").expect("the reply is on screen").size.height)
+    };
+    // Short cells have room at either size. A word broken onto a second line would make the table taller than the zoom does.
+    let (normal, zoomed) = (height(1.0), height(1.25));
+    height(1.0);
+    assert!(zoomed <= normal * 1.25 + 1.0, "{normal} px high at 100%, {zoomed} px at 125%");
+}
+
+#[gpui::test]
+fn about_opens_the_third_party_notices(cx: &mut TestAppContext) {
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut app = open(cx);
+    app.click("about");
+    app.update(|v, cx| {
+        v.about_scroll.scroll_to_bottom();
+        cx.notify();
+    });
+    app.click("notices");
+    let opened = app.cx.opened_url().expect("the notices open");
+    let text = std::fs::read_to_string(&opened).expect("the file is there");
+    for part in ["gpui-kit", "IBM Plex Sans", "JetBrains Mono", "Lucide", "SIL OPEN FONT LICENSE", "Apache License"] {
+        assert!(text.contains(part), "the notices cover {part}");
+    }
 }
 
 #[gpui::test]

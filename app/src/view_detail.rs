@@ -71,7 +71,13 @@ pub fn md_style(p: &Palette, user: bool) -> TextViewStyle {
         )
         .with_table(StyleRefinement::default().bg(gpui_kit::transparent_black()).border_color(p.line_soft))
         .with_table_cell(
-            StyleRefinement::default().bg(gpui_kit::transparent_black()).border_color(p.line_soft).text_size(u(12.5)),
+            // The side padding is stated, though 12 is the default: gpui-base measures columns with the default as it is at
+            // 100% zoom, so zoomed in they came out too narrow and broke words ("Remind-er").
+            StyleRefinement::default()
+                .bg(gpui_kit::transparent_black())
+                .border_color(p.line_soft)
+                .text_size(u(12.5))
+                .px(u(12.)),
         )
         .with_table_row_hover(p.hover)
         .with_table_head(StyleRefinement::default().bg(p.raised).text_color(p.ink).font_weight(SEMIBOLD))
@@ -569,6 +575,7 @@ impl Logbook {
         );
 
         let body = div()
+            .test_id(&format!("message:{mi}"))
             .min_w_0()
             .text_size(u(13.5))
             .line_height(relative(1.6))

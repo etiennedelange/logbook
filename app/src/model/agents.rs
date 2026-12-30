@@ -148,6 +148,12 @@ pub fn source_rows(sources: &[SourceInfo], sessions: &[Arc<Session>]) -> Vec<Sou
     rows
 }
 
+/// A folder as a Windows Terminal argument. `wt` splits its command line at every `;`, inside an argument too,
+/// so `C:\a;b` would open `C:\a` and run `b`. It reads `\;` as a plain `;`.
+pub fn wt_escape(dir: &str) -> String {
+    dir.replace(';', r"\;")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -199,5 +205,11 @@ mod tests {
             rows.iter().map(|r| (r.agent, r.found)).collect::<Vec<_>>(),
             [(Agent::ClaudeCode, true), (Agent::Copilot, false),]
         );
+    }
+
+    #[test]
+    fn a_semicolon_in_a_folder_does_not_split_the_terminal_command() {
+        assert_eq!(wt_escape(r"C:\Repos\a;calc"), r"C:\Repos\a\;calc");
+        assert_eq!(wt_escape(r"C:\Repos\bookshelf"), r"C:\Repos\bookshelf");
     }
 }

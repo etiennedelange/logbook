@@ -9,6 +9,7 @@ description: Engine architecture, plans, decisions and the release process for L
 ## Reference
 
 * [Engine architecture](architecture.md) - How sessions get from an agent's files into the index and onto the screen, and what adding an agent takes.
+* [Third-party material](third-party.md) - Where the code, fonts, icons and images Logbook ships come from, their licences, and what is still unconfirmed.
 
 ## Process
 
