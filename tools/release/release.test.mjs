@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { changelogSection, dateUnreleased, hasNotes } from './changelog.mjs';
+import { fillMissing, parseTree, render } from './notices.mjs';
 import { compareVersions, newestVersion, nextPatch, versionProblem } from './ship.mjs';
 import { updaterManifest } from './updater.mjs';
 
@@ -95,4 +96,33 @@ test('updaterManifest points the updater at the release download link', () => {
       },
     },
   });
+});
+
+test('parseTree lists each shipped crate once, without proc macros and this repo', () => {
+  const tree = [
+    'logbook v0.6.9 (/home/me/logbook/app)',
+    'logbook-core v0.6.9 (C:\\src\\logbook\\core)',
+    'serde v1.0.1',
+    'serde_derive v1.0.1 (proc-macro)',
+    'serde v1.0.1 (*)',
+    'anyhow v1.0.2',
+    '',
+  ].join('\n');
+  assert.deepEqual(parseTree(tree), ['anyhow v1.0.2', 'serde v1.0.1']);
+});
+
+test('notices give every crate a licence text, each text once', () => {
+  const crate = (name, licence, texts, authors = '') => ({ name, version: '1.0.0', licence, texts, authors });
+  const apache = 'Apache License\nVersion 2.0, January 2004';
+  const filled = fillMissing([
+    crate('a', 'Apache-2.0', [apache]),
+    crate('b', 'Apache-2.0', []),
+    crate('c', 'MIT OR Apache-2.0', [], 'Ada'),
+  ]);
+  assert.deepEqual(filled[1].texts, [apache]);
+  assert.match(filled[2].texts[0], /Copyright \(c\) Ada/);
+  const out = render(filled, []);
+  assert.equal(out.split(apache).length, 2, 'a shared text appears once');
+  assert.match(out, /a 1\.0\.0, b 1\.0\.0/);
+  assert.throws(() => fillMissing([crate('d', 'MPL-2.0', [])]), /no licence file/);
 });

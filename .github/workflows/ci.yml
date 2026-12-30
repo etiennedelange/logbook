@@ -62,6 +62,9 @@ jobs:
       # Formatting doesn't depend on the platform, so one runner checks it, before the slow build.
       - run: cargo fmt --all -- --check
         if: runner.os == 'Linux'
+      # The licences the app ships must match its dependencies: `pnpm notices` rewrites them.
+      - run: node tools/release/notices.mjs --check
+        if: runner.os == 'Linux'
       # PRs restore main's cache but don't save their own.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -97,6 +100,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       # Only the Tauri CLI (the installer maker); the site and screenshot tool aren't part of the installer.
       - run: pnpm install --frozen-lockfile --filter .
+      - run: node tools/release/notices.mjs
       - run: cargo build --release --locked -p logbook
       # No updater signing key here, so no updater artifacts.
       - name: Build the installer

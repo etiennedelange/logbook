@@ -225,3 +225,11 @@ installed over a released Logbook to try the in-place upgrade before releasing).
    naming Copilot CLI and Claude Code as the supported agents.
 4. **Docs format** (decided 2026-12-30, by the owner): project docs are an Open Knowledge Format (OKF) v0.3 bundle in
    `docs/`, because the owner wants a standard format that agents can read.
+5. **Third-party notices** (decided 2026-12-30, by Claude in a review the owner asked for): `pnpm notices` generates
+   `app/THIRD_PARTY_NOTICES.txt` from the crates the Windows build links. The exe embeds it and About opens it, because
+   MIT, BSD and Apache-2.0 ask for the licence text to go along with each copy. The installer workflows regenerate it.
+   See [Third-party material](third-party.md).
+6. **Site whitespace** (decided 2026-12-30, by Claude in the same review): `compressHTML: true` in `site/astro.config.mjs`,
+   because Astro 7's default drops a line break before an inline tag and joined words to code ("or`claude`").
+7. **Privacy page** (decided 2026-12-30, by the owner; wording by Claude): the site has one at `/privacy/`. A change to
+   what the app stores or sends changes that page in the same PR.
