@@ -13,6 +13,7 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Tables when zoomed in.** Above 100% zoom, a table in a transcript broke short words over two lines even with room to spare. Columns now fit their words at any zoom.
 - **Resuming in a folder with a `;` in its name.** Windows Terminal reads `;` as the start of another command, so the folder's name is now escaped.
 - **About on deleting the index.** It said the index was safe to delete. Deleting it also deletes Logbook's copies of sessions their agent has removed, and About now says so.
+- **About on going online.** It said nothing leaves your machine. Your sessions don't, but Logbook does ask GitHub for updates, and About now says both.
 
 ### Security
 - **Dependency updates.** `serde_json`, `url`, `heapless` and `pin-project-lite` are updated past their published advisories.

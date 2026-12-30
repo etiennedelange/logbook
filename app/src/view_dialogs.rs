@@ -164,7 +164,7 @@ impl Logbook {
         let para = move |text: &str| div().child(text.to_string()).into_any_element();
 
         let mut where_items: Vec<AnyElement> = vec![para(
-            "Each agent saves every session on your machine: the folder and repository you were in, and the whole conversation. Logbook reads those folders. It never changes or deletes anything in them, and nothing leaves your machine.",
+            "Each agent saves every session on your machine: the folder and repository you were in, and the whole conversation. Logbook reads those folders. It never changes or deletes anything in them. Your sessions never leave your machine: Logbook goes online only to look for updates.",
         )];
         let paths: Vec<(&'static str, String, bool)> = match &sources {
             Some(s) => s.iter().map(|x| (agent_info(x.agent).name, x.dir.clone(), true)).collect(),
