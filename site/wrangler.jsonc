@@ -7,6 +7,8 @@
   "compatibility_date": "2026-11-02",
   "observability": { "enabled": true, "traces": { "enabled": true } },
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // dist/404.html, for an address that isn't there.
+    "not_found_handling": "404-page"
   }
 }

@@ -8,3 +8,11 @@
 .wordmark::after {
   content: none;
 }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
