@@ -6,6 +6,8 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.10] - 2026-12-30
+
 ### Added
 - **Third-party notices.** About opens the licences of the open-source software and fonts Logbook is built with.
 
