@@ -1,3 +1,10 @@
+---
+type: Plan
+title: "Plan: more agents, and what comes after"
+description: Phases for reading more coding agents, how the GPUI app replaced the web UI, ideas for later, and the decisions made.
+tags: [roadmap, decisions, agents]
+---
+
 # Plan: more agents, and what comes after
 
 **Date:** 2026-11-02 · **Status:** Phases 1–2 built (2026-11-02); Phase 2 awaits a Windows check; Phase 3 next; Phase 4 built for Claude Code (2026-11-05)
@@ -216,3 +223,5 @@ installed over a released Logbook to try the in-place upgrade before releasing).
 2. **Agent filter placement** (decided 2026-11-02): a sidebar group, as in Phase 2's UI.
 3. **Positioning** (decided 2026-11-02): once Phase 2 ships, the site and README lead with "coding-agent sessions",
    naming Copilot CLI and Claude Code as the supported agents.
+4. **Docs format** (decided 2026-12-30, by the owner): project docs are an Open Knowledge Format (OKF) v0.3 bundle in
+   `docs/`, because the owner wants a standard format that agents can read.
