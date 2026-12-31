@@ -1,3 +1,10 @@
+---
+type: Plan
+title: Rust API + React Web App Migration Implementation Plan
+description: Task-by-task plan from 2026-07-15 for turning the Rust terminal app into a local web app with a React front end.
+tags: [web-ui]
+---
+
 # Rust API + React Web App Migration Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

@@ -56,7 +56,12 @@ Inherits the personal brand (personal-context `design/brand.md`, tokens v2). Thi
 
 ## Creative North Star
 
-A ship's log kept on your own machine: it finds the entry you half remember and takes you back to it. It refuses to be a service: nothing leaves the machine, so the page makes no claim it can't back with a file name or a command.
+A ship's log kept on your own machine: it finds the entry you half remember and takes you back to it. It refuses to be a service: your sessions never leave the machine, so the page makes no claim it can't back with a file name or a command.
+
+## Pages
+
+`/` is the product page, `/privacy/` says what the app and site store and send, and `404.astro` answers unknown addresses.
+Text pages use `src/layouts/Text.astro`. A new page goes in `src/pages/sitemap.xml.ts` too.
 
 ## Project-specific rules
 

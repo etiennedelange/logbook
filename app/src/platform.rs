@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 /// Opens a new terminal in the session's working folder running the agent's resume command.
 #[cfg(windows)]
 pub fn launch_terminal(resume: &Resume) -> std::io::Result<()> {
+    use logbook_app::model::agents::wt_escape;
     use std::process::Command;
     let dir = resume
         .cwd
@@ -18,7 +19,7 @@ pub fn launch_terminal(resume: &Resume) -> std::io::Result<()> {
     let command = std::iter::once(resume.program.as_str()).chain(resume.args.iter().map(String::as_str));
 
     // Windows Terminal when installed, otherwise a plain console window.
-    let wt = Command::new("wt.exe").args(["-d", &dir, "cmd", "/k"]).args(command.clone()).spawn();
+    let wt = Command::new("wt.exe").args(["-d", &wt_escape(&dir), "cmd", "/k"]).args(command.clone()).spawn();
     if wt.is_ok() {
         return Ok(());
     }
@@ -43,6 +44,16 @@ pub fn open_folder(path: &str) -> Result<(), String> {
         "xdg-open"
     };
     std::process::Command::new(program).arg(path).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// The licences of everything built into the app (`pnpm notices`). In the exe itself, so every copy carries them.
+pub const THIRD_PARTY_NOTICES: &str = include_str!("../THIRD_PARTY_NOTICES.txt");
+
+/// Writes the licences next to the index, for the system's text viewer to open.
+pub fn write_notices() -> Result<PathBuf, String> {
+    let path = logbook_core::paths::index_cache_path().with_file_name("third-party-notices.txt");
+    std::fs::write(&path, THIRD_PARTY_NOTICES).map_err(|e| format!("Couldn't write {}: {e}", path.display()))?;
+    Ok(path)
 }
 
 /// Web links only: a transcript's text can hold anything.

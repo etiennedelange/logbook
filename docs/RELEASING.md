@@ -1,3 +1,10 @@
+---
+type: Playbook
+title: Releasing
+description: How a release is cut and built, how the in-app updater and its signing key work, and the one-time setup.
+tags: [releases, updater, site]
+---
+
 # Releasing
 
 A release is one command, or one button on GitHub. Everything after it is automated. Ported from the notes
