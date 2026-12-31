@@ -1,3 +1,10 @@
+---
+type: Design Spec
+title: UI Redesign - Linear aesthetic, Ctrl+K palette, dark mode, PWA
+description: Design from 2026-07-15 for restyling the React web front end, with a command palette and an installable PWA.
+tags: [web-ui, design]
+---
+
 # UI Redesign — Linear aesthetic, Ctrl+K palette, dark mode, PWA
 
 **Date:** 2026-07-15  

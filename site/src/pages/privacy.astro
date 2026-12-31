@@ -1,0 +1,58 @@
+---
+// What the app and the site really do. Keep it in step with app/src/platform.rs (the only network calls),
+// UPDATE_RECHECK in app/src/app.rs, core/src/paths.rs (where files go) and wrangler.jsonc (the site's logs).
+import Text from '../layouts/Text.astro';
+import { repo } from '../links';
+---
+
+<Text
+  title="Privacy: Logbook"
+  description="What Logbook reads, what it keeps on your computer, and the one thing it goes online for."
+>
+  <h1>Privacy</h1>
+  <p class="lead">
+    Your sessions stay on your computer. Logbook has no account, no analytics and no crash reports. The only thing it
+    goes online for is updates.
+  </p>
+  <p>Last updated 30 December 2026.</p>
+
+  <h2>What the app reads and keeps</h2>
+  <p>
+    Logbook reads the session files the GitHub Copilot CLI and Claude Code save on your computer. It never changes them.
+    In <code>%LOCALAPPDATA%\Logbook</code> it keeps your settings, a search index that holds the text of your messages,
+    and its own copies of Claude Code conversations.
+  </p>
+  <p>
+    Those copies stay after Claude Code deletes the originals, so anything you typed or pasted into a session, passwords
+    included, stays too. The files are not encrypted: anyone who can open your Windows account’s files can read them.
+  </p>
+  <p>
+    To remove everything Logbook has kept, uninstall it and delete that folder. Copies of sessions Claude Code has
+    already deleted can’t be brought back after that.
+  </p>
+
+  <h2>When the app goes online</h2>
+  <p>
+    Logbook asks GitHub whether there is a new version when it starts, and every hour while it is open until it finds
+    one. It downloads the new version only when you choose <strong>Update now</strong>. GitHub sees your IP address, as
+    with any download; nothing about your sessions is sent. GitHub’s
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>
+    covers what it does with that.
+  </p>
+  <p>
+    Resuming a session starts the Copilot CLI or Claude Code, which work under their own terms. Links in a transcript
+    open in your browser when you click them.
+  </p>
+
+  <h2>This website</h2>
+  <p>
+    The site sets no cookies and has no analytics or tracking. It is hosted by Cloudflare, which logs requests to keep the
+    site running, IP addresses included.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    Open an issue <a href={`${repo}/issues`}>on GitHub</a>. Issues are public, so leave out anything private. The app’s
+    <a href={repo}>source code</a> is public too, so you can check all of this.
+  </p>
+</Text>

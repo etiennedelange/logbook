@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 import { version } from '../generated/version.json';
+import { repo } from '../links';
 
-const repo = 'https://github.com/etiennedelange/logbook';
 const installer = `${repo}/releases/download/v${version}/Logbook_${version}_x64-setup.exe`;
 
-// The session the hero screenshot has open (ui/src/dev/mock.ts), so the line matches its Folder and Session rows.
+// The session the hero screenshot has open (tools/screenshots/demo.mjs), so the line matches its Folder and Session rows.
 const example = {
-  cwd: 'C:\\Repos\\bookshelf',
+  cwd: 'C:\\Repos\\reading-list',
   id: '3f1c9a2e-7b44-4d0e-9a51-1c2f0e8b7d10',
 };
 
@@ -66,14 +68,7 @@ const narrow = '(max-width: 40rem)';
   title="Logbook: search and resume your coding-agent sessions"
   description="A Windows desktop app that indexes your GitHub Copilot CLI and Claude Code sessions locally, searches full transcripts and resumes any session in its own folder."
 >
-  <header class="top">
-    <a class="wordmark" href="/">logbook</a>
-    <nav aria-label="Primary">
-      <a href="#compared">Compared</a>
-      <a href="#how">How it works</a>
-      <a href={repo}>Source</a>
-    </nav>
-  </header>
+  <Header />
 
   <main>
     <section class="hero">
@@ -81,7 +76,7 @@ const narrow = '(max-width: 40rem)';
       <p class="lead">
         Logbook is a Windows app for the GitHub Copilot CLI and Claude Code. It indexes your session history on your
         own machine, searches every transcript, and resumes the one you pick in its original folder. It never opens
-        either tool’s database and sends nothing anywhere.
+        either tool’s database. Your sessions never leave your machine.
       </p>
       <div class="cta">
         <a class="button" href={installer}>Download for Windows</a>
@@ -255,11 +250,7 @@ const narrow = '(max-width: 40rem)';
     </section>
   </main>
 
-  <footer>
-    <span>Logbook <span class="num">v{version}</span></span>
-    <a href={`${repo}/releases`}>All releases</a>
-    <a href={repo}>Source</a>
-  </footer>
+  <Footer />
 </Base>
 
 <script>
@@ -316,45 +307,12 @@ const narrow = '(max-width: 40rem)';
 </script>
 
 <style>
-  :global(body) {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
-  }
   a {
     color: var(--signal);
   }
-  .top,
-  main,
-  footer {
+  main {
     width: min(72rem, 100% - 2rem);
     margin-inline: auto;
-  }
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: 1.25rem;
-  }
-  .top .wordmark {
-    color: var(--fg);
-    text-decoration: none;
-    font-size: var(--text-h3);
-  }
-  nav {
-    display: flex;
-    gap: 1.5rem;
-    font-weight: var(--weight-ui);
-  }
-  nav a {
-    color: var(--fg-muted);
-    text-decoration: none;
-  }
-  nav a:hover {
-    color: var(--fg);
-    text-decoration: underline;
   }
   .hero {
     padding-block: clamp(2rem, 6vw, 5rem) 2rem;
@@ -683,26 +641,11 @@ const narrow = '(max-width: 40rem)';
     align-items: baseline;
   }
   dt {
-    min-width: 3.5rem;
+    min-width: 4.5rem;
     font-weight: 700;
   }
   dd {
     margin: 0;
-    color: var(--fg-muted);
-  }
-  footer {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding-block: 2rem;
-    border-top: 1px solid var(--border);
-    color: var(--fg-subtle);
-    font-size: var(--text-small);
-  }
-  footer span {
-    margin-right: auto;
-  }
-  footer a {
     color: var(--fg-muted);
   }
 </style>

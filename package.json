@@ -1,11 +1,12 @@
 {
   "name": "logbook",
   "private": true,
-  "version": "0.6.9",
+  "version": "0.6.10",
   "scripts": {
     "tauri": "tauri",
     "screenshots": "node tools/screenshots/capture.mjs",
     "site-assets": "pnpm --dir tools/screenshots site-assets",
+    "notices": "node tools/release/notices.mjs",
     "release": "node tools/release/ship.mjs",
     "test:tools": "node --test tools/release/"
   },

@@ -1,0 +1,31 @@
+---
+import { version } from '../generated/version.json';
+import { repo } from '../links';
+---
+
+<footer>
+  <span>Logbook <span class="num">v{version}</span></span>
+  <a href="/privacy/">Privacy</a>
+  <a href={`${repo}/releases`}>All releases</a>
+  <a href={repo}>Source</a>
+</footer>
+
+<style>
+  footer {
+    width: min(72rem, 100% - 2rem);
+    margin-inline: auto;
+    display: flex;
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+    padding-block: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-subtle);
+    font-size: var(--text-small);
+  }
+  footer > span {
+    margin-right: auto;
+  }
+  footer a {
+    color: var(--fg-muted);
+  }
+</style>

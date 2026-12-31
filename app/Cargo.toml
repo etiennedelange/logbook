@@ -1,6 +1,6 @@
 [package]
 name = "logbook"
-version = "0.6.9"
+version = "0.6.10"
 edition = "2021"
 description = "Logbook: search, browse and resume GitHub Copilot CLI and Claude Code sessions"
 
@@ -25,7 +25,7 @@ ureq = "3"
 minisign-verify = "0.3"
 base64 = "0.23"
 # An attached image's width and height from its header, to lay out its preview before it loads.
-imagesize = "0.14"
+imagesize = "0.15"
 
 [dev-dependencies]
 # GPUI's own headless test support (src/tests.rs): real clicks and keys against the real views. Named `gpui`
@@ -34,7 +34,7 @@ gpui = { package = "gpui-pre", version = "=0.3.12", features = ["test-support"] 
 
 [target.'cfg(windows)'.dependencies]
 # The single-instance guard.
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
 
 [build-dependencies]
 # The exe's icon and version info (Windows only; a no-op elsewhere).

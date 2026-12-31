@@ -1090,6 +1090,17 @@ impl Logbook {
         }
     }
 
+    /// Opens the licences of the open-source parts in the system's text viewer.
+    pub fn open_notices(&mut self, cx: &mut Context<Self>) {
+        match platform::write_notices() {
+            Ok(path) => cx.open_url(&path.display().to_string()),
+            Err(e) => {
+                self.notify(&e, true);
+                cx.notify();
+            }
+        }
+    }
+
     pub fn open_link(&mut self, url: &str, cx: &mut Context<Self>) {
         match platform::check_link(url) {
             Ok(()) => cx.open_url(url),

@@ -2,7 +2,9 @@
 
 Native Windows desktop app (GPUI, Rust: no webview) for searching and resuming GitHub Copilot CLI and Claude Code sessions.
 `core/` Rust engine, `app/` the GPUI app, `site/` Astro marketing site. See README.md.
-Planned work (more agents, starting with Claude Code) is in `docs/PLAN.md`; update its phase status as work lands.
+Planned work (Codex CLI is next) is in `docs/PLAN.md`; update its phase status as work lands.
+`docs/` is an Open Knowledge Format (OKF) v0.3 bundle: start at `docs/index.md`. New pages need `type`, `title` and
+`description` frontmatter and an entry in the index.
 
 ## The app
 

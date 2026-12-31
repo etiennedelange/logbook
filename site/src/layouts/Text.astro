@@ -1,0 +1,63 @@
+---
+// A page of text: the privacy page and the 404.
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+---
+
+<Base {...Astro.props}>
+  <Header />
+  <main>
+    <div class="text"><slot /></div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  main {
+    width: min(72rem, 100% - 2rem);
+    min-height: 60vh;
+    margin-inline: auto;
+    padding-block: clamp(2rem, 6vw, 4rem) 4rem;
+  }
+  .text {
+    max-width: 44rem;
+  }
+  .text :global(h1) {
+    font-size: var(--text-h1);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    margin: 0 0 1.25rem;
+    text-wrap: balance;
+  }
+  .text :global(h2) {
+    font-size: var(--text-h3);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    margin: 2.5rem 0 0.5rem;
+  }
+  .text :global(p) {
+    margin: 0 0 1rem;
+    color: var(--fg-muted);
+    text-wrap: pretty;
+  }
+  .text :global(p.lead) {
+    font-size: var(--text-lead);
+  }
+  .text :global(a) {
+    color: var(--signal);
+  }
+  .text :global(code) {
+    font-size: 0.9em;
+    background: var(--bg-highlight);
+    padding: 0.1em 0.35em;
+    overflow-wrap: anywhere;
+  }
+</style>

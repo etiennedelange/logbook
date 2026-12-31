@@ -100,6 +100,9 @@ jobs:
           toolchain: stable
       # Only the Tauri CLI, which makes the installer; the site and screenshot tool aren't part of it.
       - run: pnpm install --frozen-lockfile --filter .
+      # The licences of what this build links, which the exe embeds: made here, so a dependency update that
+      # didn't refresh the committed file still ships the right ones.
+      - run: node tools/release/notices.mjs
       - run: cargo build --release --locked -p logbook
       # The CLI's bundler makes the NSIS installer from the binary (app/tauri.conf.json), and the key signs
       # the updater's copy of it (-setup.exe.sig). Built, collected and published the way notes and gitr
