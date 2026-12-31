@@ -304,6 +304,7 @@ Logbook itself is under the MIT License: https://github.com/etiennedelange/logbo
 - windows-core 0.58.0 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-core 0.62.2 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-future 0.3.2 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
+- windows-link 0.101.0 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-link 0.2.1 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-numerics 0.3.1 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-registry 0.6.1 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
@@ -311,6 +312,8 @@ Logbook itself is under the MIT License: https://github.com/etiennedelange/logbo
 - windows-result 0.4.1 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-strings 0.1.0 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-strings 0.5.1 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
+- windows-sys 0.101.0 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
+- windows-sys 0.52.0 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-sys 0.61.2 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-targets 0.52.6 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
 - windows-threading 0.2.1 (MIT OR Apache-2.0) https://github.com/microsoft/windows-rs
@@ -11853,7 +11856,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-windows 0.58.0, windows 0.62.2, windows-collections 0.3.2, windows-core 0.58.0, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-registry 0.6.1, windows-result 0.2.0, windows-result 0.4.1, windows-strings 0.1.0, windows-strings 0.5.1, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows_x86_64_msvc 0.52.6
+windows 0.58.0, windows 0.62.2, windows-collections 0.3.2, windows-core 0.58.0, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-registry 0.6.1, windows-result 0.2.0, windows-result 0.4.1, windows-strings 0.1.0, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.52.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows_x86_64_msvc 0.52.6
 ================================================================================
 
 Apache License
@@ -12059,7 +12062,7 @@ Apache License
    limitations under the License.
 
 ================================================================================
-windows 0.58.0, windows 0.62.2, windows-collections 0.3.2, windows-core 0.58.0, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-registry 0.6.1, windows-result 0.2.0, windows-result 0.4.1, windows-strings 0.1.0, windows-strings 0.5.1, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows_x86_64_msvc 0.52.6
+windows 0.58.0, windows 0.62.2, windows-collections 0.3.2, windows-core 0.58.0, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-registry 0.6.1, windows-result 0.2.0, windows-result 0.4.1, windows-strings 0.1.0, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.52.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows_x86_64_msvc 0.52.6
 ================================================================================
 
 MIT License
