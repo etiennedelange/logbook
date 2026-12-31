@@ -136,6 +136,7 @@ Logbook itself is under the MIT License: https://github.com/etiennedelange/logbo
 - image-webp 0.2.4 (MIT OR Apache-2.0) https://github.com/image-rs/image-webp
 - imagesize 0.13.0 (MIT) https://github.com/Roughsketch/imagesize
 - imagesize 0.14.0 (MIT) https://github.com/Roughsketch/imagesize
+- imagesize 0.15.0 (MIT) https://github.com/Roughsketch/imagesize
 - indexmap 2.14.2 (Apache-2.0 OR MIT) https://github.com/indexmap-rs/indexmap
 - instant 0.1.13 (BSD-3-Clause) https://github.com/sebcrozet/instant
 - inventory 0.3.25 (MIT OR Apache-2.0) https://github.com/dtolnay/inventory
@@ -5767,7 +5768,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-imagesize 0.13.0, imagesize 0.14.0
+imagesize 0.13.0, imagesize 0.14.0, imagesize 0.15.0
 ================================================================================
 
 MIT License
